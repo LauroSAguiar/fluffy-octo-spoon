@@ -65,15 +65,22 @@ export default function SistemaFinal() {
   }, []);
 
   const login = async () => {
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password: senha
-    });
+    const recuperarSenha = async () => { 
+      if (!email) {
+        alert("Digite seu email primeiro");
+        return;
+      }
 
-    if (error) {
-      alert(error.message);
-      return;
-    }
+      const { error } = await supebase.auth.restPasswordForEmail(email,{
+        redirectiTo: window.location.origin.windows
+      });
+
+      if (error) {
+       alert(error.message);
+      } else {
+       alert ("Email de Recuperação Enviado!");
+      }
+    };
 
     setUser(data.user);
   };
@@ -228,9 +235,32 @@ export default function SistemaFinal() {
     return (
       <div style={{ padding: 20 }}>
         <h2>Login</h2>
-        <input placeholder="Email" onChange={e => setEmail(e.target.value)} />
-        <input type="password" placeholder="Senha" onChange={e => setSenha(e.target.value)} />
+
+        <input 
+          placeholder="Email" 
+          onChange={e => setEmail(e.target.value)} 
+        />
+        <input 
+          type="password" 
+          placeholder="Senha" 
+          onChange={e => setSenha(e.target.value)} 
+        />
+
         <button onClick={login}>Entrar</button>
+
+        <br /><br />
+
+        <button 
+          onClick={recuperarSenha} 
+          style={{ 
+            background: "transparent", 
+            border: "none", 
+            color: "blue", 
+            cursor: "pointer" 
+          }}
+        >
+          Esqueci minha senha
+        </button>
       </div>
     );
   }
